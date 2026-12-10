@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-base: #07090d;
+  --color-bg-elevated: #0d1117;
+  --color-bg-surface: #11161f;
+  --color-border-hairline: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
+  --color-brand-blue: #0a7bff;
+  --color-brand-cyan: #00b8ff;
+  --color-text-primary: #f5f7fa;
+  --color-text-secondary: #98a2b3;
+  --color-text-muted: #667085;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #07090d;
+  color: #f5f7fa;
+}
+
+body {
+  background-color: #07090d;
+  color: #f5f7fa;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(10, 123, 255, 0.32);
+  color: #ffffff;
+}
+
+/* Degradê limpo do "Code" na marca */
+.text-brand-gradient {
+  background: linear-gradient(125deg, #1d8cff 0%, #0a7bff 55%, #00c2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Barra de rolagem discreta */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07090d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1d2430;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2e394b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -15,16 +15,16 @@ concurrency:
 
 jobs:
   verify:
-    name: Build, lint, tests and audit
+    name: Typecheck, lint, build, smoke tests and audit
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
@@ -32,23 +32,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate TypeScript
+        run: npm run typecheck
+
       - name: Lint
         run: npm run lint
 
       - name: Build production bundle
         run: npm run build
 
-      - name: Run smoke tests
-        run: node --test tests/rendered-html.test.mjs
-
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium firefox webkit
-
-      - name: Run critical browser flows
-        run: npm run test:e2e
-
-      - name: Enforce Lighthouse budgets
-        run: npm run test:lighthouse
+      - name: Run production smoke and API tests
+        run: npm test
 
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high

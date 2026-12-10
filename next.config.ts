@@ -11,6 +11,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Hostinger restricts loopback connections between build processes.
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },
